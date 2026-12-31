@@ -1,14 +1,14 @@
-import "./globals.css";
+import './globals.css';
 
 export const metadata = {
-  title: "BTC Paper Trader",
-  description: "A dashboard for paper-trading experiments.",
+  title: 'BTC 5m Auto Paper Trader',
+  description: '24/7 Cloud Paper Trading Agents with Live BTC 5m Chart',
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { createChart } from 'lightweight-charts';
-import { supabase } from '../../lib/supabase';
+import { supabase } from '../lib/supabase';
 import { Activity, Play, Plus, RefreshCw, TrendingUp, TrendingDown } from 'lucide-react';
 
 export default function Dashboard() {

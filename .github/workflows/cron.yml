@@ -1,23 +1,13 @@
-name: Run paper-trading agents
+name: Run BTC Paper Trading Agents
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
-  workflow_dispatch:
+    - cron: '*/5 * * * *' # প্রতি ৫ মিনিট পর পর চলবে
+  workflow_dispatch: # ম্যানুয়ালি টেস্ট করার বাটন
 
 jobs:
-  run-agents:
+  trigger-agents:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger paper-trading agents
-        env:
-          APP_URL: ${{ secrets.APP_URL }}
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
-        run: |
-          test -n "$APP_URL" || (echo "APP_URL secret is missing" && exit 1)
-          test -n "$CRON_SECRET" || (echo "CRON_SECRET secret is missing" && exit 1)
-          curl --fail --show-error --silent \
-            -X POST "$APP_URL/api/run-agents" \
-            -H "Authorization: Bearer $CRON_SECRET" \
-            -H "Content-Type: application/json" \
-            -d '{"mode":"paper"}'
+      - name: Call Vercel Run-Agents API
+        run: curl -sSf https://YOUR_VERCEL_DOMAIN.vercel.app/api/run-agents

@@ -10,4 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Call Vercel Run-Agents API
-        run: curl -sSf https://YOUR_VERCEL_DOMAIN.vercel.app/api/run-agents
+        run: curl -sSf https://auto-treade-bot.vercel.app/

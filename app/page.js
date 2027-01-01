@@ -6,7 +6,7 @@ export default async function HomePage() {
   const { data: trades, error } = await supabase
     .from('trades')
     .select('*')
-    .order('entry_time', { ascending: false })
+    .order('created_at', { ascending: false })
     .limit(50);
 
   return (
